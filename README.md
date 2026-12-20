@@ -1,18 +1,38 @@
-## ⚠️ Setup Requirements
+# HyperMart ERP Backend
 
-This ERP prototype is not runnable out of the box.
-
-It requires:
-- PostgreSQL database setup
-- Environment variables configuration
-- (Optional) message queue / background services (if applicable)
-
-Due to these dependencies not being bundled in the repository, additional setup is required before running the project.
-
-
-### HyperMart ERP Backend
+[![Build](https://github.com/Vedant-Scripts/hypermart-erp/actions/workflows/build.yml/badge.svg)](https://github.com/Vedant-Scripts/hypermart-erp/actions/workflows/build.yml)
 
 A modular, production-ready backend for HyperMart ERP, designed for inventory, purchase, user, and contact management. Built with Node.js, TypeScript, Express, and Prisma, it provides robust APIs for retail and business operations, with secure authentication, role-based access, and scalable architecture.
+
+---
+
+## Quick Start
+
+You need Docker, Node.js 24 and pnpm.
+
+```sh
+git clone https://github.com/Vedant-Scripts/hypermart-erp.git
+cd hypermart-erp
+cp .env.example .env.dev
+```
+
+Fill in `.env.dev`. Inside Docker Compose, the database and Redis are reachable by service name:
+
+```env
+DATABASE_URL=postgresql://postgres:secret@postgres-db:5432/hypermart_db
+REDIS_HOST=redis
+REDIS_PORT=6379
+```
+
+Start Postgres, Redis and the API, then apply the migrations from your machine:
+
+```sh
+docker compose up --build -d
+pnpm install
+DATABASE_URL=postgresql://postgres:secret@localhost:5432/hypermart_db pnpm prisma migrate deploy
+```
+
+The API runs on http://localhost:5000. SMS OTP login also needs MSG91 keys (`AUTH_KEY`, `MSG_DLT_TEMPLATE_ID_OTP`).
 
 ---
 
@@ -79,7 +99,7 @@ A modular, production-ready backend for HyperMart ERP, designed for inventory, p
 ├── package.json              # Project metadata and scripts
 ├── pnpm-workspace.yaml       # pnpm workspace config
 ├── tsconfig.json             # TypeScript config
-└── .env.dev                  # Example environment variables
+└── .env.example              # Example environment variables
 ```
 
 ---
@@ -125,20 +145,21 @@ pnpm install
 
 ### 3. Configure Environment Variables
 
-Copy `.env.dev` and update values as needed:
+Copy `.env.example` to `.env.dev` and update values as needed:
 
 ```sh
-cp .env.dev .env.dev
+cp .env.example .env.dev
 ```
 
 ### 4. Run with Docker Compose (Recommended)
 
 ```sh
-docker-compose up --build
+docker compose up --build
 ```
 
 - Backend: http://localhost:5000
 - PostgreSQL: localhost:5432
+- Redis: localhost:6379
 
 ### 5. Run Locally (Without Docker)
 
@@ -206,7 +227,7 @@ pnpm dev
 
 ## License
 
-MIT
+[MIT](LICENSE)
 
 ---
 
